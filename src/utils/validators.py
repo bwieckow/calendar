@@ -53,8 +53,6 @@ def validate_payu_signature(headers, body):
         print('Error: Invalid openpayu-signature format')
         return False
     
-    print(f'PayU signature: {signature}')
-
     if not signature:
         print('Error: Missing PayU signature header')
         return False
@@ -68,7 +66,7 @@ def validate_payu_signature(headers, body):
 
     # Compare the provided signature with the expected signature
     if signature != expected_signature:
-        print(f'Error: Invalid PayU signature. Expected: {expected_signature}, Received: {signature}')
+        print('Error: Invalid PayU signature')
         return False
     
     print('PayU signature is valid')
